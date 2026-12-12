@@ -1,0 +1,19 @@
+{% extends "onlinecourse/base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Available Courses</h2>
+  <div class="row">
+    {% for course in course_list %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">{{ course.name }}</h5>
+          <p class="card-text">{{ course.description }}</p>
+          <a class="btn btn-primary" href="{% url 'onlinecourse:course_details' course.id %}">Enter Course</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

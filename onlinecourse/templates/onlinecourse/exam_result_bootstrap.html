@@ -1,0 +1,17 @@
+{% extends "onlinecourse/base.html" %}
+{% block content %}
+<div class="container">
+  {% if grade_percent >= 80 %}
+  <div class="alert alert-success">
+    <h2>Congratulations, {{ user.username }}!</h2>
+    <p>You passed the exam for <b>{{ course.name }}</b> with a score of <b>{{ score }} / {{ total_grade }}</b> ({{ grade_percent }}%).</p>
+  </div>
+  {% else %}
+  <div class="alert alert-danger">
+    <h2>Failed</h2>
+    <p>Your score is {{ score }} / {{ total_grade }} ({{ grade_percent }}%).</p>
+  </div>
+  {% endif %}
+  <a class="btn btn-primary" href="{% url 'onlinecourse:course_details' course.id %}">Back to course</a>
+</div>
+{% endblock %}
